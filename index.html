@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-  <title>Branch Manager | Precision Average Calculator</title>
-  <!-- Google Fonts + Font Awesome Icons -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <title>Branch Master | Precision Average + Date Simulator</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <style>
     * {
@@ -15,81 +15,76 @@
     }
 
     body {
-      background: linear-gradient(145deg, #e9eff7 0%, #dce5f0 100%);
+      background: linear-gradient(135deg, #eef2f7 0%, #e0e8f0 100%);
       font-family: 'Inter', sans-serif;
-      padding: 24px 20px;
-      color: #0a2540;
+      padding: 28px 24px;
+      color: #0a2a3b;
     }
 
-    /* main container */
     .dashboard {
-      max-width: 1300px;
+      max-width: 1400px;
       margin: 0 auto;
     }
 
-    /* modern card style */
+    /* modern glassmorphic card style */
     .card {
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       backdrop-filter: blur(0px);
-      border-radius: 28px;
-      padding: 1.6rem 1.8rem;
-      margin-bottom: 1.8rem;
-      box-shadow: 0 12px 28px -8px rgba(0, 20, 40, 0.12), 0 2px 4px rgba(0,0,0,0.02);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      border: 1px solid rgba(255,255,255,0.5);
+      border-radius: 32px;
+      padding: 1.8rem 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 20px 35px -12px rgba(0, 20, 40, 0.12);
+      transition: all 0.2s;
+      border: 1px solid rgba(255,255,255,0.7);
     }
 
     .card:hover {
-      box-shadow: 0 24px 40px -12px rgba(0, 33, 68, 0.18);
+      box-shadow: 0 28px 40px -14px rgba(0, 45, 65, 0.2);
     }
 
     h1 {
-      font-size: 1.9rem;
-      font-weight: 700;
-      background: linear-gradient(135deg, #0b2b44, #104c6b);
+      font-size: 2.2rem;
+      font-weight: 800;
+      background: linear-gradient(125deg, #0b3b4f, #1c6f8f);
       background-clip: text;
       -webkit-background-clip: text;
       color: transparent;
       text-align: center;
-      letter-spacing: -0.3px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 14px;
       margin-bottom: 0.5rem;
+      letter-spacing: -0.3px;
     }
 
     h1 i {
       background: none;
-      background-clip: unset;
-      -webkit-background-clip: unset;
-      color: #1d6f8f;
-      font-size: 2rem;
+      color: #2085aa;
     }
 
     h2 {
-      font-size: 1.5rem;
-      font-weight: 600;
-      color: #114e6b;
-      border-left: 5px solid #2c8eb3;
-      padding-left: 16px;
-      margin-bottom: 1.3rem;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #0c4e6e;
+      border-left: 5px solid #2d9bc2;
+      padding-left: 18px;
+      margin-bottom: 1.6rem;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
     h2 i {
-      font-size: 1.3rem;
-      color: #2c8eb3;
+      color: #2d9bc2;
+      font-size: 1.4rem;
     }
 
-    /* grid layout for forms */
     .form-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.2rem;
-      margin-bottom: 1rem;
+      gap: 1.5rem;
+      margin-bottom: 1.2rem;
     }
 
     .input-field {
@@ -99,230 +94,208 @@
     }
 
     .input-field label {
-      font-weight: 600;
-      font-size: 0.85rem;
+      font-weight: 700;
+      font-size: 0.8rem;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: #2c5a74;
+      letter-spacing: 0.6px;
+      color: #2b6c8a;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
 
     .input-field label i {
       font-size: 0.9rem;
-      width: 20px;
-      color: #1d7ea3;
+      width: 22px;
+      color: #2c8eb3;
     }
 
     input, select {
-      background: #fefefe;
-      border: 1.5px solid #e2edf2;
-      border-radius: 20px;
+      background: #ffffff;
+      border: 1.5px solid #e2edf5;
+      border-radius: 24px;
       padding: 12px 18px;
       font-size: 0.95rem;
-      font-family: 'Inter', monospace;
       font-weight: 500;
-      transition: all 0.2s;
+      font-family: 'Inter', monospace;
+      transition: 0.2s;
       outline: none;
-      color: #0a2e44;
+      color: #0a3348;
     }
 
     input:focus, select:focus {
-      border-color: #2c8eb3;
-      box-shadow: 0 0 0 3px rgba(44, 142, 179, 0.2);
+      border-color: #2c9bc2;
+      box-shadow: 0 0 0 3px rgba(44, 155, 194, 0.2);
     }
 
     button {
-      background: linear-gradient(105deg, #156f8f, #0d5270);
+      background: linear-gradient(105deg, #17708f, #0e5775);
       border: none;
       padding: 12px 22px;
       border-radius: 40px;
-      font-weight: 600;
-      font-size: 0.95rem;
+      font-weight: 700;
+      font-size: 0.9rem;
       color: white;
       cursor: pointer;
-      transition: all 0.25s;
+      transition: 0.2s;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
       width: 100%;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.05);
     }
 
     button:hover {
-      background: linear-gradient(105deg, #1887ac, #116381);
+      background: linear-gradient(105deg, #1e88ab, #126683);
       transform: translateY(-2px);
-      box-shadow: 0 12px 18px -8px rgba(21, 111, 143, 0.4);
+      box-shadow: 0 12px 20px -8px rgba(23,112,143,0.4);
     }
 
-    /* result panel */
     .result-panel {
-      background: #f0f9fe;
-      border-radius: 24px;
+      background: #f1f9fe;
+      border-radius: 28px;
       padding: 1.2rem 1.6rem;
       margin-top: 1.4rem;
-      border: 1px solid #d8ecf5;
+      border: 1px solid #d2e9f2;
     }
 
     .stats-row {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 16px;
+      gap: 18px;
+      margin-bottom: 18px;
     }
 
     .stat-block {
       background: white;
-      border-radius: 20px;
-      padding: 8px 18px;
+      border-radius: 24px;
+      padding: 8px 20px;
       flex: 1;
-      min-width: 130px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      min-width: 120px;
       text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
     }
 
     .stat-label {
       font-size: 0.7rem;
+      font-weight: 800;
       text-transform: uppercase;
-      font-weight: 700;
-      color: #567e9b;
+      color: #5d7f97;
       letter-spacing: 0.5px;
     }
 
     .stat-value {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: #114e6b;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #135f7a;
     }
 
     .big-number {
       font-size: 2.2rem;
       font-weight: 800;
-      background: linear-gradient(125deg, #b12e3f, #c0392b);
+      background: linear-gradient(135deg, #bc3f2e, #a03322);
       background-clip: text;
       -webkit-background-clip: text;
       color: transparent;
-      display: inline-block;
-      letter-spacing: -0.5px;
     }
 
     .highlight-badge {
-      background: #ffeed9;
-      border-radius: 40px;
-      padding: 6px 20px;
+      background: #fff2e0;
+      border-radius: 60px;
+      padding: 12px 20px;
       text-align: center;
-      margin-top: 12px;
-    }
-
-    /* table styles */
-    .table-wrapper {
-      overflow-x: auto;
-      border-radius: 20px;
       margin-top: 10px;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
-    }
-
-    th {
-      background: #114e6b;
-      color: white;
-      padding: 12px 10px;
-      font-weight: 600;
-      font-size: 0.85rem;
-    }
-
-    td {
-      padding: 10px 8px;
-      border-bottom: 1px solid #e2edf2;
-      text-align: center;
-      font-weight: 500;
-    }
-
-    tr:hover td {
-      background-color: #f5fbfe;
-    }
-
-    .table-card table th:first-child { border-radius: 16px 0 0 0; }
-    .table-card table th:last-child { border-radius: 0 16px 0 0; }
-
-    /* two tables row layout */
-    .tables-row {
+    .twin-cards {
       display: flex;
       flex-wrap: wrap;
-      gap: 1.8rem;
+      gap: 2rem;
     }
 
-    .tables-row .card {
+    .twin-cards .card {
       flex: 1;
       min-width: 280px;
       margin-bottom: 0;
     }
 
-    /* responsive touches */
-    @media (max-width: 760px) {
-      body { padding: 16px; }
-      .card { padding: 1.2rem; }
-      h1 { font-size: 1.5rem; }
-      .big-number { font-size: 1.7rem; }
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 24px;
     }
 
-    .warning-text {
-      color: #c7452c;
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      background: #135f7a;
+      color: white;
+      padding: 12px 8px;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    td {
+      padding: 10px 8px;
+      border-bottom: 1px solid #e6f0f5;
+      text-align: center;
       font-weight: 500;
-      background: #ffe8e3;
-      border-radius: 40px;
-      padding: 6px 12px;
-      display: inline-block;
-      font-size: 0.8rem;
+    }
+
+    tr:hover td {
+      background: #f5fbfe;
     }
 
     .info-note {
       font-size: 0.7rem;
-      color: #5f8eaa;
+      color: #608ea8;
       margin-top: 12px;
       text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .warning-text {
+      color: #c7452c;
+      background: #ffe6df;
+      padding: 4px 12px;
+      border-radius: 60px;
+      font-size: 0.75rem;
+      font-weight: 600;
     }
 
     hr {
-      margin: 12px 0;
+      margin: 10px 0;
       border: 0;
       height: 1px;
-      background: linear-gradient(to right, #cbdde8, transparent);
+      background: linear-gradient(to right, #c7dee9, transparent);
+    }
+
+    @media (max-width: 750px) {
+      body { padding: 16px; }
+      .card { padding: 1.2rem; }
+      h1 { font-size: 1.6rem; }
     }
   </style>
 </head>
 <body>
 <div class="dashboard">
-  <h1>
-    <i class="fas fa-chart-line"></i> 
-    Branch Average Management
-    <i class="fas fa-calculator"></i>
-  </h1>
-  <!-- main card: current position -->
+  <h1><i class="fas fa-chart-line"></i> Branch Average Management <i class="fas fa-calendar-alt"></i></h1>
+
+  <!-- CARD 1: Current Position & Main Logic -->
   <div class="card">
-    <h2><i class="fas fa-bullseye"></i> Current Position</h2>
+    <h2><i class="fas fa-bullseye"></i> Current Position & Baseline</h2>
     <div class="form-grid">
-      <div class="input-field">
-        <label><i class="fas fa-chart-simple"></i> Current Month Avg (Lakhs)</label>
-        <input id="currentAvg" type="number" value="4266" step="any" placeholder="e.g. 4266">
-      </div>
-      <div class="input-field">
-        <label><i class="fas fa-flag-checkered"></i> Target Average (Lakhs)</label>
-        <input id="targetAvg" type="number" value="4350" step="any" placeholder="e.g. 4350">
-      </div>
-      <div class="input-field">
-        <label><i class="fas fa-calendar-alt"></i> Effective Date</label>
-        <input id="effectiveDate" type="date">
-      </div>
+      <div class="input-field"><label><i class="fas fa-chart-simple"></i> Current Month Avg (Lakhs)</label><input id="currentAvg" type="number" value="4266" step="any"></div>
+      <div class="input-field"><label><i class="fas fa-flag-checkered"></i> Target Average (Lakhs)</label><input id="targetAvg" type="number" value="4350" step="any"></div>
+      <div class="input-field"><label><i class="fas fa-calendar-week"></i> Effective Date (Avg upto)</label><input id="effectiveDate" type="date"></div>
     </div>
-    <button onclick="calculateAll()" id="calcBtn"><i class="fas fa-sync-alt"></i> Recalculate Metrics</button>
+    <button onclick="calculateAll()" id="mainCalcBtn"><i class="fas fa-sync-alt"></i> Recalculate Metrics</button>
     
     <div class="result-panel">
       <div class="stats-row">
@@ -332,66 +305,89 @@
         <div class="stat-block"><span class="stat-label"><i class="fas fa-percent"></i> Impact Factor</span><div class="stat-value" id="impactFactor">—</div></div>
       </div>
       <div class="highlight-badge">
-        <span style="font-weight:600;">📈 Required Net Increase</span><br>
-        <span class="big-number" id="requiredIncrease">0.00</span> <span style="font-weight:500;">Lakhs</span>
-      </div>
-      <div class="info-note">
-        <i class="fas fa-lightbulb"></i> Factor = (Remaining days / Month days) · Required increase = ((Target - Current) × Month days) / Remaining days
+        <span style="font-weight:700;">🎯 Required Net Increase (to reach target)</span><br>
+        <span class="big-number" id="requiredIncrease">0.00</span> <span style="font-weight:600;">Lakhs</span>
+        <div class="info-note"><i class="fas fa-lightbulb"></i> ((Target−Current) × MonthDays) / RemainingDays</div>
       </div>
     </div>
   </div>
 
-  <!-- impact calculator card -->
+  <!-- CARD 2: Instant Impact (Simple) -->
   <div class="card">
-    <h2><i class="fas fa-rocket"></i> Instant Impact Simulator</h2>
+    <h2><i class="fas fa-bolt"></i> Instant Impact Simulator (Pro‑rated)</h2>
+    <div class="form-grid">
+      <div class="input-field"><label><i class="fas fa-coins"></i> Amount (Lakhs)</label><input id="impactAmount" type="number" placeholder="Lakhs" step="any" value="15"></div>
+      <div class="input-field"><label><i class="fas fa-arrow-trend-up"></i> Type</label><select id="impactType"><option value="credit">📈 Increase (Credit)</option><option value="debit">📉 Decrease (Debit)</option></select></div>
+    </div>
+    <div class="result-panel" style="background:#ffffffec;">
+      <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 24px;">
+        <div><span class="stat-label">📊 Average Impact</span><div style="font-size:1.8rem; font-weight:800; color:#166e8f;" id="avgImpact">0.00</div><span>Lakhs</span></div>
+        <div><span class="stat-label">🎯 Projected Monthly Avg</span><div style="font-size:1.9rem; font-weight:800; background:linear-gradient(125deg,#166e8f,#0f5470); background-clip:text; -webkit-background-clip:text; color:transparent;" id="projectedAvg">0.00</div><span>Lakhs</span></div>
+      </div>
+      <div class="info-note"><i class="fas fa-chart-line"></i> Impact = Amount × (RemainingDays / MonthDays)</div>
+    </div>
+  </div>
+
+  <!-- NEW CARD: PRECISE DATE TRANSACTION SIMULATOR (any day impact on monthly average) -->
+  <div class="card" style="background: linear-gradient(115deg, #ffffff 0%, #fefef7 100%);">
+    <h2><i class="fas fa-calendar-plus"></i> 📌 Precise Date Simulator · Any Day Transaction</h2>
+    <div class="info-note" style="margin-bottom: 12px; justify-content: flex-start; text-align: left;">
+      <i class="fas fa-info-circle"></i> Simulate a single inflow/outflow on a specific day of the current month & see exact effect on final monthly average.
+    </div>
     <div class="form-grid">
       <div class="input-field">
-        <label><i class="fas fa-coins"></i> Amount (Lakhs)</label>
-        <input id="impactAmount" type="number" placeholder="Enter lakhs" step="any" value="10">
+        <label><i class="fas fa-calendar-day"></i> Transaction Date</label>
+        <input type="date" id="txnDate" step="1">
       </div>
       <div class="input-field">
-        <label><i class="fas fa-arrow-trend-up"></i> Transaction Type</label>
-        <select id="impactType">
-          <option value="credit">📈 Increase (Credit)</option>
-          <option value="debit">📉 Decrease (Debit)</option>
+        <label><i class="fas fa-rupee-sign"></i> Amount (Lakhs)</label>
+        <input type="number" id="txnAmount" placeholder="Amount in Lakhs" step="any" value="25">
+      </div>
+      <div class="input-field">
+        <label><i class="fas fa-exchange-alt"></i> Transaction Type</label>
+        <select id="txnType">
+          <option value="credit">➕ Increase / Credit</option>
+          <option value="debit">➖ Decrease / Debit</option>
         </select>
       </div>
     </div>
-    <div class="result-panel" style="background:#fafdff;">
-      <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px;">
-        <div><span class="stat-label">📊 Average Impact</span><div style="font-size:1.7rem; font-weight:700; color:#1c6d8f;" id="avgImpact">0.00</div><span style="font-size:0.75rem;">Lakhs</span></div>
-        <div><span class="stat-label">🎯 Projected Monthly Avg</span><div style="font-size:1.9rem; font-weight:800; background:linear-gradient(135deg,#156f8f,#0a5b78); background-clip:text; -webkit-background-clip:text; color:transparent;" id="projectedAvg">0.00</div><span style="font-size:0.75rem;">Lakhs</span></div>
+    <button id="calcDateImpactBtn"><i class="fas fa-chart-line"></i> Compute Impact on Monthly Average</button>
+    
+    <div class="result-panel" style="background:#e9f4fa; margin-top: 1.2rem;">
+      <div class="stats-row" style="margin-bottom: 8px;">
+        <div class="stat-block"><span class="stat-label">📅 Transaction Day</span><div class="stat-value" id="txnDayShow">—</div></div>
+        <div class="stat-block"><span class="stat-label">📆 Days after txn (in month)</span><div class="stat-value" id="daysAfterTxn">—</div></div>
+        <div class="stat-block"><span class="stat-label">⚖️ Weighted Impact</span><div class="stat-value" id="weightedImpact">—</div></div>
       </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center;">
+        <div><span class="stat-label">📉 Original Monthly Avg (baseline)</span><div style="font-size:1.4rem; font-weight:700;" id="originalAvgPreview">—</div></div>
+        <div><i class="fas fa-arrow-right fa-lg" style="color:#2c8eb3;"></i></div>
+        <div><span class="stat-label">✨ New Monthly Avg after Transaction</span><div style="font-size:2rem; font-weight:800; color:#1b6b8a;" id="newMonthlyAvg">—</div><span>Lakhs</span></div>
+      </div>
+      <div id="dateWarningMsg" class="info-note" style="color:#bc5a3c; margin-top: 12px;"></div>
+      <div class="info-note"><i class="fas fa-microchip"></i> Formula: Final Avg = (CurrentAvg × DaysBeforeTxn + AdjustedAmount × DaysAfterTxn) / MonthDays. Days after = MonthDays - TxnDay + 1</div>
     </div>
   </div>
 
-  <!-- two tables side by side: impact & target -->
-  <div class="tables-row">
-    <div class="card table-card">
-      <h2><i class="fas fa-bolt"></i> Quick Impact Table</h2>
+  <!-- Two Tables: Quick Impact + Target Table -->
+  <div class="twin-cards">
+    <div class="card">
+      <h2><i class="fas fa-bolt"></i> Quick Impact Table (Amount → Avg Impact)</h2>
       <div class="table-wrapper">
         <table>
-          <thead>
-            <tr><th>Amount (Lakhs)</th><th><i class="fas fa-waveform"></i> Avg Impact (Lakhs)</th></tr>
-          </thead>
-          <tbody id="impactBody">
-            <tr><td colspan="2">Loading...</td></tr>
-          </tbody>
+          <thead><tr><th>Amount (Lakhs)</th><th>Avg Impact (Lakhs)</th></tr></thead>
+          <tbody id="impactBody"><tr><td colspan="2">—</td></tr></tbody>
         </table>
       </div>
-      <div class="info-note"><i class="fas fa-info-circle"></i> Impact = Amount × (Remaining days / Month days)</div>
     </div>
-    <div class="card table-card">
-      <h2><i class="fas fa-chart-line"></i> Quick Target Table</h2>
+    <div class="card">
+      <h2><i class="fas fa-chart-line"></i> Quick Target Table (Target → Required Inc)</h2>
       <div class="table-wrapper">
         <table>
-          <thead><tr><th>Target Avg (Lakhs)</th><th><i class="fas fa-arrow-up"></i> Required Increase (Lakhs)</th></tr></thead>
-          <tbody id="targetBody">
-            <tr><td colspan="2">—</td></tr>
-          </tbody>
+          <thead><tr><th>Target Avg (Lakhs)</th><th>Required Increase (Lakhs)</th></tr></thead>
+          <tbody id="targetBody"><tr><td colspan="2">—</td></tr></tbody>
         </table>
       </div>
-      <div class="info-note"><i class="fas fa-dice-d6"></i> Based on current avg & remaining days</div>
     </div>
   </div>
 </div>
@@ -404,169 +400,230 @@
   const impactAmountInput = document.getElementById('impactAmount');
   const impactTypeSelect = document.getElementById('impactType');
   
-  // helper: get stats with validation and safe handling (no division by zero)
-  function getStats() {
-    const dateVal = effectiveDateInput.value;
-    if (!dateVal) {
-      // fallback to today
-      const today = new Date();
-      const y = today.getFullYear(), m = today.getMonth();
-      const monthDays = new Date(y, m+1, 0).getDate();
-      const currentDay = today.getDate();
-      const remaining = monthDays - currentDay + 1;
-      const factor = remaining > 0 ? (remaining / monthDays) : 0;
-      return { monthDays, rem: remaining > 0 ? remaining : 0, factor: remaining > 0 ? factor : 0, valid: remaining > 0 };
+  // New precise date elements
+  const txnDateInput = document.getElementById('txnDate');
+  const txnAmountInput = document.getElementById('txnAmount');
+  const txnTypeSelect = document.getElementById('txnType');
+  const calcDateBtn = document.getElementById('calcDateImpactBtn');
+
+  // Helper: get month stats from effective date (or fallback to today)
+  function getMonthStatsFromDate(referenceDate = null) {
+    let dateObj;
+    if (referenceDate) {
+      dateObj = new Date(referenceDate);
+    } else {
+      const dateVal = effectiveDateInput.value;
+      if (!dateVal) dateObj = new Date();
+      else dateObj = new Date(dateVal);
     }
-    const d = new Date(dateVal);
-    if (isNaN(d.getTime())) {
-      const today = new Date();
-      const y = today.getFullYear(), m = today.getMonth();
-      const monthDays = new Date(y, m+1, 0).getDate();
-      const rem = monthDays - today.getDate() + 1;
-      const factor = rem > 0 ? rem/monthDays : 0;
-      return { monthDays, rem: rem > 0 ? rem : 0, factor, valid: rem > 0 };
-    }
-    const y = d.getFullYear(), m = d.getMonth();
+    if (isNaN(dateObj.getTime())) dateObj = new Date();
+    const y = dateObj.getFullYear();
+    const m = dateObj.getMonth();
     const monthDays = new Date(y, m+1, 0).getDate();
-    let dayNum = d.getDate();
-    if (dayNum > monthDays) dayNum = monthDays; // safety for weird dates
-    let remaining = monthDays - dayNum + 1;
-    let valid = remaining > 0;
-    if (remaining <= 0) {
-      remaining = 0;
-    }
-    let factor = (monthDays > 0 && remaining > 0) ? (remaining / monthDays) : 0;
-    if (!valid) factor = 0;
-    return { monthDays, rem: remaining, factor, valid };
+    const dayOfMonth = dateObj.getDate();
+    const remaining = Math.max(0, monthDays - dayOfMonth + 1);
+    const factor = (monthDays > 0 && remaining > 0) ? (remaining / monthDays) : 0;
+    return { monthDays, currentDay: dayOfMonth, remainingDays: remaining, factor, year: y, month: m, fullDate: dateObj };
   }
 
-  // update UI with warning if no remaining days
-  function updateStatsUI(stats) {
-    const monthSpan = document.getElementById('monthDays');
-    const remSpan = document.getElementById('remainingDays');
-    const factorSpan = document.getElementById('impactFactor');
-    monthSpan.innerText = stats.monthDays;
-    if (!stats.valid || stats.rem === 0) {
-      remSpan.innerHTML = `<span class="warning-text"><i class="fas fa-exclamation-triangle"></i> 0 days left</span>`;
-      factorSpan.innerHTML = `<span class="warning-text">0.0000 (Invalid)</span>`;
+  function updateBaseStatsUI(stats) {
+    document.getElementById('monthDays').innerText = stats.monthDays;
+    if (stats.remainingDays === 0) {
+      document.getElementById('remainingDays').innerHTML = `<span class="warning-text">0 days left</span>`;
+      document.getElementById('impactFactor').innerHTML = `<span class="warning-text">0.0000</span>`;
     } else {
-      remSpan.innerText = stats.rem;
-      factorSpan.innerText = stats.factor.toFixed(4);
+      document.getElementById('remainingDays').innerText = stats.remainingDays;
+      document.getElementById('impactFactor').innerText = stats.factor.toFixed(4);
     }
+  }
+
+  // Core calculation for base requirement
+  function calculateRequiredIncrease(cur, tar, stats) {
+    if (!stats || stats.remainingDays === 0 || stats.monthDays === 0) return null;
+    return ((tar - cur) * stats.monthDays) / stats.remainingDays;
   }
 
   function calculateAll() {
     const cur = parseFloat(currentAvgInput.value) || 0;
     const tar = parseFloat(targetAvgInput.value) || 0;
-    const stats = getStats();
-    updateStatsUI(stats);
-    
-    const monthDays = stats.monthDays;
-    const rem = stats.rem;
-    const factor = stats.factor;
-    
-    let requiredIncrease = 0;
-    let reqValid = true;
-    let reqMsg = "";
-    
-    if (!stats.valid || rem === 0 || monthDays === 0) {
-      reqValid = false;
-      reqMsg = "⚠️ No remaining days · Cannot compute";
-      document.getElementById('requiredIncrease').innerHTML = `<span class="warning-text"><i class="fas fa-ban"></i> N/A</span>`;
+    const stats = getMonthStatsFromDate(effectiveDateInput.value);
+    updateBaseStatsUI(stats);
+    const req = calculateRequiredIncrease(cur, tar, stats);
+    const reqSpan = document.getElementById('requiredIncrease');
+    if (req === null || !isFinite(req) || stats.remainingDays === 0) {
+      reqSpan.innerHTML = `<span class="warning-text"><i class="fas fa-ban"></i> No remaining days / Invalid</span>`;
     } else {
-      requiredIncrease = ((tar - cur) * monthDays) / rem;
-      if (!isFinite(requiredIncrease)) {
-        reqValid = false;
-        document.getElementById('requiredIncrease').innerHTML = `<span class="warning-text">Invalid range</span>`;
-      } else {
-        document.getElementById('requiredIncrease').innerHTML = requiredIncrease.toFixed(2);
-      }
+      reqSpan.innerHTML = req.toFixed(2);
     }
-    
-    if (reqValid && stats.valid && rem > 0 && isFinite(requiredIncrease)) {
-      document.getElementById('requiredIncrease').innerHTML = requiredIncrease.toFixed(2);
-    } else if (reqValid === false && rem === 0) {
-      document.getElementById('requiredIncrease').innerHTML = `<span class="warning-text">⛔ No remaining days</span>`;
-    } else if (!stats.valid) {
-      document.getElementById('requiredIncrease').innerHTML = `<span class="warning-text">❌ Invalid effective date</span>`;
-    }
-    
-    // rebuild tables based on current and stats
     buildTables(cur, stats);
-    // update impact projection (calls calculateImpact separately)
-    calculateImpact();
+    calculateImpact();  // simple impact panel
+    updatePreciseDateSimulator(); // refresh the advanced simulator
   }
-  
+
   function calculateImpact() {
     const cur = parseFloat(currentAvgInput.value) || 0;
     const amt = parseFloat(impactAmountInput.value) || 0;
     const type = impactTypeSelect.value;
-    const stats = getStats();
-    let impact = 0;
-    let proj = cur;
-    
-    if (stats.valid && stats.rem > 0 && stats.factor > 0) {
+    const stats = getMonthStatsFromDate(effectiveDateInput.value);
+    let impact = 0, proj = cur;
+    if (stats.remainingDays > 0 && stats.factor > 0) {
       impact = amt * stats.factor;
-      if (type === "debit") {
+      if (type === 'debit') {
         proj = cur - impact;
         impact = -impact;
       } else {
         proj = cur + impact;
       }
-    } else {
-      // if no remaining days, impact is zero
-      impact = 0;
-      proj = cur;
-      if (!stats.valid) {
-        // still show but with warning
-      }
     }
     document.getElementById('avgImpact').innerHTML = impact.toFixed(2);
     document.getElementById('projectedAvg').innerHTML = proj.toFixed(2);
-    if (!stats.valid || stats.rem === 0) {
-      const impactSpan = document.getElementById('avgImpact');
-      if (stats.rem === 0) impactSpan.innerHTML = `<span class="warning-text">0.00 (no days left)</span>`;
-    }
   }
-  
+
   function buildTables(cur, stats) {
-    const impactAmounts = [10, 25, 50, 80, 100, 200];
-    const targetValues = [4300, 4350, 4400, 4450, 4500];
-    const factor = stats.valid ? stats.factor : 0;
-    const monthDays = stats.monthDays;
-    const rem = stats.rem;
-    
-    // impact table
-    let impactHtml = "";
-    if (!stats.valid || rem === 0) {
-      impactAmounts.forEach(v => {
-        impactHtml += `<tr><td>${v}</td><td style="color:#b91c1c;"><i class="fas fa-ban"></i> N/A (0 days)</td></tr>`;
-      });
+    const amounts = [10, 25, 50, 80, 100, 200];
+    const targets = [4300, 4350, 4400, 4450, 4500];
+    const factor = (stats.remainingDays > 0 && stats.monthDays > 0) ? stats.factor : 0;
+    let impactHtml = '';
+    if (stats.remainingDays === 0 || stats.monthDays === 0) {
+      amounts.forEach(v => { impactHtml += `<tr><td>${v}</td><td class="warning-text">N/A</td></tr>`; });
     } else {
-      impactAmounts.forEach(v => {
-        let impactVal = v * factor;
-        impactHtml += `<tr><td><strong>${v}</strong> L</td><td>${impactVal.toFixed(2)} Lakhs</td></tr>`;
-      });
+      amounts.forEach(v => { let imp = (v * factor).toFixed(2); impactHtml += `<tr><td><strong>${v}</strong></td><td>${imp} Lakhs</td></tr>`; });
     }
     document.getElementById('impactBody').innerHTML = impactHtml;
     
-    // target table
-    let targetHtml = "";
-    if (!stats.valid || rem === 0 || monthDays === 0) {
-      targetValues.forEach(t => {
-        targetHtml += `<tr><td>${t}</td><td style="color:#b22222;">— unavailable —</td></tr>`;
-      });
+    let targetHtml = '';
+    if (stats.remainingDays === 0 || stats.monthDays === 0) {
+      targets.forEach(t => { targetHtml += `<tr><td>${t}</td><td class="warning-text">— no days left —</td></tr>`; });
     } else {
-      targetValues.forEach(t => {
-        let req = ((t - cur) * monthDays) / rem;
+      targets.forEach(t => {
+        let req = ((t - cur) * stats.monthDays) / stats.remainingDays;
         if (!isFinite(req)) req = 0;
         targetHtml += `<tr><td><strong>${t}</strong></td><td>${req.toFixed(2)} Lakhs</td></tr>`;
       });
     }
     document.getElementById('targetBody').innerHTML = targetHtml;
   }
-  
-  // set today's date and effective date default
+
+  // ************ PRECISE DATE SIMULATOR LOGIC ************
+  function getMonthBoundsFromEffective() {
+    const effectiveDateVal = effectiveDateInput.value;
+    let baseDate = new Date();
+    if (effectiveDateVal) baseDate = new Date(effectiveDateVal);
+    if (isNaN(baseDate.getTime())) baseDate = new Date();
+    const year = baseDate.getFullYear();
+    const month = baseDate.getMonth();
+    const monthDays = new Date(year, month+1, 0).getDate();
+    const firstDayOfMonth = new Date(year, month, 1);
+    const lastDayOfMonth = new Date(year, month, monthDays);
+    return { year, month, monthDays, firstDay: firstDayOfMonth, lastDay: lastDayOfMonth };
+  }
+
+  // Set default transaction date to tomorrow if within month, else last day
+  function setDefaultTxnDate() {
+    const bounds = getMonthBoundsFromEffective();
+    const today = new Date();
+    let defaultDate = new Date(today);
+    // ensure date is within same month/year as effective month
+    if (defaultDate.getFullYear() === bounds.year && defaultDate.getMonth() === bounds.month) {
+      // ok
+    } else {
+      defaultDate = new Date(bounds.year, bounds.month, Math.min(5, bounds.monthDays));
+    }
+    // make sure not before effective date? but we keep generic.
+    const yyyy = defaultDate.getFullYear();
+    const mm = String(defaultDate.getMonth() + 1).padStart(2, '0');
+    const dd = String(defaultDate.getDate()).padStart(2, '0');
+    txnDateInput.value = `${yyyy}-${mm}-${dd}`;
+  }
+
+  function updatePreciseDateSimulator() {
+    // get current baseline average & month stats
+    const currentAvg = parseFloat(currentAvgInput.value) || 0;
+    const stats = getMonthStatsFromDate(effectiveDateInput.value);
+    const monthDays = stats.monthDays;
+    if (monthDays === 0) {
+      document.getElementById('newMonthlyAvg').innerHTML = '<span class="warning-text">Invalid month</span>';
+      return;
+    }
+    // Get transaction date
+    let txnDateRaw = txnDateInput.value;
+    if (!txnDateRaw) {
+      setDefaultTxnDate();
+      txnDateRaw = txnDateInput.value;
+    }
+    const txnDateObj = new Date(txnDateRaw);
+    if (isNaN(txnDateObj.getTime())) {
+      document.getElementById('newMonthlyAvg').innerHTML = '<span class="warning-text">Invalid date</span>';
+      return;
+    }
+    const bounds = getMonthBoundsFromEffective();
+    // Check if txn date belongs to the same month/year as effective month (we align with effective month)
+    if (txnDateObj.getFullYear() !== bounds.year || txnDateObj.getMonth() !== bounds.month) {
+      document.getElementById('dateWarningMsg').innerHTML = '<i class="fas fa-exclamation-triangle"></i> Transaction date must be within the same month as Effective Date. Adjusting to last valid day.';
+      // auto-correct to last day of month
+      const lastDay = bounds.monthDays;
+      const correctedDate = new Date(bounds.year, bounds.month, lastDay);
+      const yyyyCorr = correctedDate.getFullYear();
+      const mmCorr = String(correctedDate.getMonth() + 1).padStart(2, '0');
+      const ddCorr = String(correctedDate.getDate()).padStart(2, '0');
+      txnDateInput.value = `${yyyyCorr}-${mmCorr}-${ddCorr}`;
+      updatePreciseDateSimulator(); // recursive recall after fix
+      return;
+    } else {
+      document.getElementById('dateWarningMsg').innerHTML = '';
+    }
+    
+    const txnDay = txnDateObj.getDate();
+    if (txnDay > monthDays) {
+      document.getElementById('dateWarningMsg').innerHTML = '⚠️ Day exceeds month days.';
+      return;
+    }
+    
+    // Days before transaction (inclusive logic: average up to day before txn uses currentAvg)
+    // Standard banking: average for month = (sum of daily balances)/monthDays.
+    // Current average given is average balance from day 1 to effective date. But we treat currentAvg as the average up to "effectiveDate".
+    // For precise date simulation: we assume that before transaction date, the average balance is "currentAvg" for days 1..(txnDay-1).
+    // However more accurate: The "currentAvg" in our app refers to average balance up to effectiveDate. 
+    // For simplicity and power: We'll compute new final monthly average after a transaction on specific day.
+    // Assumption: currentAvg = average balance from start of month until effective date. For transaction date we recalc.
+    // To make robust: If transaction date >= effective date, we can incorporate. 
+    // We'll apply weighted average formula: FinalAvg = (currentAvg × daysBeforeTxn + adjustedAmount × daysAfterTxn)/monthDays
+    // where daysBeforeTxn = txnDay -1 (days before transaction) , daysAfterTxn = monthDays - txnDay + 1 (includes transaction day)
+    // But currentAvg might be based on fewer days. To avoid complexity, we compute using original average as baseline for days before txn.
+    // For best branch experience: the impact is accurate if we assume currentAvg represents the average BEFORE any new transaction. So it's fine.
+    const daysBefore = txnDay - 1;
+    const daysAfter = monthDays - txnDay + 1;
+    let amount = parseFloat(txnAmountInput.value) || 0;
+    const txnType = txnTypeSelect.value;
+    let signedAmount = (txnType === 'credit') ? amount : -amount;
+    // Weighted contribution: signedAmount affects each day from transaction day to month end
+    const weightedImpact = (signedAmount * daysAfter) / monthDays;
+    const newMonthlyAverage = currentAvg + weightedImpact;
+    
+    document.getElementById('txnDayShow').innerText = txnDay;
+    document.getElementById('daysAfterTxn').innerText = daysAfter;
+    document.getElementById('weightedImpact').innerHTML = `<span style="font-weight:800;${weightedImpact>=0?'color:#1a7640':'color:#bc3f2e'}">${weightedImpact>=0?'+':''}${weightedImpact.toFixed(2)}</span> Lakhs`;
+    document.getElementById('originalAvgPreview').innerHTML = `${currentAvg.toFixed(2)} Lakhs`;
+    document.getElementById('newMonthlyAvg').innerHTML = newMonthlyAverage.toFixed(2);
+  }
+
+  // attach event listeners for precise simulator
+  function bindAdvancedEvents() {
+    txnDateInput.addEventListener('change', () => updatePreciseDateSimulator());
+    txnAmountInput.addEventListener('input', () => updatePreciseDateSimulator());
+    txnTypeSelect.addEventListener('change', () => updatePreciseDateSimulator());
+    calcDateBtn.addEventListener('click', () => updatePreciseDateSimulator());
+    // also when base parameters change, refresh advanced simulator
+    currentAvgInput.addEventListener('input', () => { calculateAll(); updatePreciseDateSimulator(); });
+    targetAvgInput.addEventListener('input', () => { calculateAll(); updatePreciseDateSimulator(); });
+    effectiveDateInput.addEventListener('change', () => { 
+      calculateAll(); 
+      setDefaultTxnDate(); 
+      updatePreciseDateSimulator();
+    });
+  }
+
+  // set today display and default effective date
   function setDefaultDates() {
     const today = new Date();
     const yyyy = today.getFullYear();
@@ -574,31 +631,18 @@
     const dd = String(today.getDate()).padStart(2, '0');
     const todayStr = `${yyyy}-${mm}-${dd}`;
     document.getElementById("todayDate").innerText = today.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
-    if (!effectiveDateInput.value) {
-      effectiveDateInput.value = todayStr;
-    }
+    if (!effectiveDateInput.value) effectiveDateInput.value = todayStr;
+    setDefaultTxnDate();
   }
-  
-  // attach event listeners for dynamic recalculation
-  function bindEvents() {
-    currentAvgInput.addEventListener('input', () => calculateAll());
-    targetAvgInput.addEventListener('input', () => calculateAll());
-    effectiveDateInput.addEventListener('change', () => calculateAll());
-    impactAmountInput.addEventListener('input', () => calculateImpact());
-    impactTypeSelect.addEventListener('change', () => calculateImpact());
-  }
-  
-  // initial call to populate everything
+
   function init() {
     setDefaultDates();
-    bindEvents();
-    calculateAll();   // full render + impact sync
+    bindAdvancedEvents();
+    calculateAll();  // builds everything + tables + impact + precise simulation
   }
   
-  // expose globally for button click
   window.calculateAll = calculateAll;
   window.calculateImpact = calculateImpact;
-  
   init();
 </script>
 </body>
