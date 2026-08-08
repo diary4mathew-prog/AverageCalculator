@@ -1,291 +1,108 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-  <title>Branch Master | Precision Average + Date Simulator</title>
-  <!-- Google Fonts & Font Awesome -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      background: linear-gradient(135deg, #eef2f7 0%, #e0e8f0 100%);
-      font-family: 'Inter', sans-serif;
-      padding: 28px 24px;
-      color: #0a2a3b;
-    }
-
-    .dashboard {
-      max-width: 1400px;
-      margin: 0 auto;
-    }
-
-    /* modern glassmorphic card style */
-    .card {
-      background: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(0px);
-      border-radius: 32px;
-      padding: 1.8rem 2rem;
-      margin-bottom: 2rem;
-      box-shadow: 0 20px 35px -12px rgba(0, 20, 40, 0.12);
-      transition: all 0.2s;
-      border: 1px solid rgba(255,255,255,0.7);
-    }
-
-    .card:hover {
-      box-shadow: 0 28px 40px -14px rgba(0, 45, 65, 0.2);
-    }
-
-    h1 {
-      font-size: 2.2rem;
-      font-weight: 800;
-      background: linear-gradient(125deg, #0b3b4f, #1c6f8f);
-      background-clip: text;
-      -webkit-background-clip: text;
-      color: transparent;
-      text-align: center;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      margin-bottom: 0.5rem;
-      letter-spacing: -0.3px;
-    }
-
-    h1 i {
-      background: none;
-      color: #2085aa;
-    }
-
-    h2 {
-      font-size: 1.55rem;
-      font-weight: 700;
-      color: #0c4e6e;
-      border-left: 5px solid #2d9bc2;
-      padding-left: 18px;
-      margin-bottom: 1.6rem;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    h2 i {
-      color: #2d9bc2;
-      font-size: 1.4rem;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.5rem;
-      margin-bottom: 1.2rem;
-    }
-
-    .input-field {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .input-field label {
-      font-weight: 700;
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: #2b6c8a;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .input-field label i {
-      font-size: 0.9rem;
-      width: 22px;
-      color: #2c8eb3;
-    }
-
-    input, select {
-      background: #ffffff;
-      border: 1.5px solid #e2edf5;
-      border-radius: 24px;
-      padding: 12px 18px;
-      font-size: 0.95rem;
-      font-weight: 500;
-      font-family: 'Inter', monospace;
-      transition: 0.2s;
-      outline: none;
-      color: #0a3348;
-    }
-
-    input:focus, select:focus {
-      border-color: #2c9bc2;
-      box-shadow: 0 0 0 3px rgba(44, 155, 194, 0.2);
-    }
-
-    button {
-      background: linear-gradient(105deg, #17708f, #0e5775);
-      border: none;
-      padding: 12px 22px;
-      border-radius: 40px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      color: white;
-      cursor: pointer;
-      transition: 0.2s;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      width: 100%;
-      box-shadow: 0 5px 12px rgba(0,0,0,0.05);
-    }
-
-    button:hover {
-      background: linear-gradient(105deg, #1e88ab, #126683);
-      transform: translateY(-2px);
-      box-shadow: 0 12px 20px -8px rgba(23,112,143,0.4);
-    }
-
-    .result-panel {
-      background: #f1f9fe;
-      border-radius: 28px;
-      padding: 1.2rem 1.6rem;
-      margin-top: 1.4rem;
-      border: 1px solid #d2e9f2;
-    }
-
-    .stats-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      margin-bottom: 18px;
-    }
-
-    .stat-block {
-      background: white;
-      border-radius: 24px;
-      padding: 8px 20px;
-      flex: 1;
-      min-width: 120px;
-      text-align: center;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
-    }
-
-    .stat-label {
-      font-size: 0.7rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: #5d7f97;
-      letter-spacing: 0.5px;
-    }
-
-    .stat-value {
-      font-size: 1.6rem;
-      font-weight: 800;
-      color: #135f7a;
-    }
-
-    .big-number {
-      font-size: 2.2rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, #bc3f2e, #a03322);
-      background-clip: text;
-      -webkit-background-clip: text;
-      color: transparent;
-    }
-
-    .highlight-badge {
-      background: #fff2e0;
-      border-radius: 60px;
-      padding: 12px 20px;
-      text-align: center;
-      margin-top: 10px;
-    }
-
-    .twin-cards {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 2rem;
-    }
-
-    .twin-cards .card {
-      flex: 1;
-      min-width: 280px;
-      margin-bottom: 0;
-    }
-
-    .table-wrapper {
-      overflow-x: auto;
-      border-radius: 24px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
-    th {
-      background: #135f7a;
-      color: white;
-      padding: 12px 8px;
-      font-weight: 700;
-      font-size: 0.85rem;
-    }
-
-    td {
-      padding: 10px 8px;
-      border-bottom: 1px solid #e6f0f5;
-      text-align: center;
-      font-weight: 500;
-    }
-
-    tr:hover td {
-      background: #f5fbfe;
-    }
-
-    .info-note {
-      font-size: 0.7rem;
-      color: #608ea8;
-      margin-top: 12px;
-      text-align: center;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .warning-text {
-      color: #c7452c;
-      background: #ffe6df;
-      padding: 4px 12px;
-      border-radius: 60px;
-      font-size: 0.75rem;
-      font-weight: 600;
-    }
-
-    hr {
-      margin: 10px 0;
-      border: 0;
-      height: 1px;
-      background: linear-gradient(to right, #c7dee9, transparent);
-    }
-
-    @media (max-width: 750px) {
-      body { padding: 16px; }
-      .card { padding: 1.2rem; }
-      h1 { font-size: 1.6rem; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Branch Master Pro | Average Balance Command Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+  :root{
+    --bg1:#eef2f7; --bg2:#e0e8f0; --card:#ffffffF7; --card-border:rgba(255,255,255,.7);
+    --ink:#0a2a3b; --ink-soft:#2b6c8a; --ink-dim:#5d7f97;
+    --accent:#17708f; --accent2:#0e5775; --accent-bright:#2c9bc2;
+    --panel:#f1f9fe; --panel-border:#d2e9f2;
+    --pos:#1a7640; --neg:#bc3f2e; --neg-bg:#ffe6df;
+    --shadow:0 20px 35px -12px rgba(0,20,40,.12);
+  }
+  [data-theme="dark"]{
+    --bg1:#0a1620; --bg2:#0e1e2b; --card:#132433F0; --card-border:rgba(255,255,255,.06);
+    --ink:#e6f1f7; --ink-soft:#7fb8d4; --ink-dim:#6f92a8;
+    --accent:#2c9bc2; --accent2:#1c6f8f; --accent-bright:#4cc3e8;
+    --panel:#0f2836; --panel-border:#1e3d4d;
+    --pos:#3ecb7e; --neg:#ff7a5c; --neg-bg:#3a1f18;
+    --shadow:0 20px 35px -12px rgba(0,0,0,.5);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:linear-gradient(135deg,var(--bg1) 0%,var(--bg2) 100%);font-family:'Inter',sans-serif;padding:28px 24px 80px;color:var(--ink);transition:background .3s,color .3s;}
+  .dashboard{max-width:1400px;margin:0 auto;}
+  .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;}
+  .topbar-actions{display:flex;gap:10px;flex-wrap:wrap;}
+  .icon-btn{background:var(--card);border:1.5px solid var(--panel-border);color:var(--ink-soft);width:auto;padding:9px 16px;border-radius:40px;font-size:.8rem;font-weight:700;box-shadow:none;}
+  .icon-btn:hover{transform:none;box-shadow:0 6px 14px -6px rgba(0,0,0,.15);}
+  .card{background:var(--card);backdrop-filter:blur(6px);border-radius:32px;padding:1.8rem 2rem;margin-bottom:2rem;box-shadow:var(--shadow);transition:box-shadow .2s,background .3s,border-color .3s;border:1px solid var(--card-border);}
+  .card:hover{box-shadow:0 28px 40px -14px rgba(0,45,65,.2);}
+  h1{font-size:2.1rem;font-weight:800;background:linear-gradient(125deg,var(--accent2),var(--accent-bright));background-clip:text;-webkit-background-clip:text;color:transparent;text-align:center;display:flex;align-items:center;justify-content:center;gap:14px;letter-spacing:-.3px;}
+  h1 i{color:var(--accent-bright);-webkit-text-fill-color:var(--accent-bright);}
+  .subtitle{text-align:center;color:var(--ink-dim);font-size:.85rem;margin:6px 0 22px;font-weight:600;letter-spacing:.3px;}
+  h2{font-size:1.5rem;font-weight:700;color:var(--ink-soft);border-left:5px solid var(--accent-bright);padding-left:18px;margin-bottom:1.6rem;display:flex;align-items:center;gap:12px;}
+  h2 i{color:var(--accent-bright);font-size:1.35rem;}
+  .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;margin-bottom:1.2rem;}
+  .input-field{display:flex;flex-direction:column;gap:8px;}
+  .input-field label{font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.6px;color:var(--ink-soft);display:flex;align-items:center;gap:8px;}
+  .input-field label i{font-size:.9rem;width:22px;color:var(--accent-bright);}
+  input,select{background:var(--panel);border:1.5px solid var(--panel-border);border-radius:22px;padding:12px 18px;font-size:.95rem;font-weight:500;font-family:'Inter',monospace;transition:.2s;outline:none;color:var(--ink);}
+  input:focus,select:focus{border-color:var(--accent-bright);box-shadow:0 0 0 3px rgba(44,155,194,.2);}
+  button{background:linear-gradient(105deg,var(--accent),var(--accent2));border:none;padding:12px 22px;border-radius:40px;font-weight:700;font-size:.9rem;color:#fff;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;box-shadow:0 5px 12px rgba(0,0,0,.05);}
+  button:hover{transform:translateY(-2px);box-shadow:0 12px 20px -8px rgba(23,112,143,.4);}
+  button.secondary{background:transparent;border:1.5px solid var(--accent-bright);color:var(--accent-bright);}
+  button.ghost{background:transparent;border:1.5px dashed var(--panel-border);color:var(--ink-dim);}
+  button.small{width:auto;padding:8px 16px;font-size:.78rem;}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;}
+  .btn-row button{flex:1;min-width:150px;}
+  .result-panel{background:var(--panel);border-radius:28px;padding:1.2rem 1.6rem;margin-top:1.4rem;border:1px solid var(--panel-border);}
+  .stats-row{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:18px;}
+  .stat-block{background:var(--card);border-radius:24px;padding:8px 20px;flex:1;min-width:120px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.02);}
+  .stat-label{font-size:.68rem;font-weight:800;text-transform:uppercase;color:var(--ink-dim);letter-spacing:.5px;}
+  .stat-value{font-size:1.55rem;font-weight:800;color:var(--ink-soft);font-family:'JetBrains Mono',monospace;}
+  .big-number{font-size:2.1rem;font-weight:800;background:linear-gradient(135deg,var(--neg),#a03322);background-clip:text;-webkit-background-clip:text;color:transparent;font-family:'JetBrains Mono',monospace;}
+  .highlight-badge{background:var(--neg-bg);border-radius:28px;padding:12px 20px;text-align:center;margin-top:10px;}
+  .twin-cards{display:flex;flex-wrap:wrap;gap:2rem;}
+  .twin-cards .card{flex:1;min-width:280px;margin-bottom:0;}
+  .table-wrapper{overflow-x:auto;border-radius:24px;}
+  table{width:100%;border-collapse:collapse;}
+  th{background:var(--accent2);color:#fff;padding:12px 8px;font-weight:700;font-size:.82rem;position:sticky;top:0;}
+  td{padding:10px 8px;border-bottom:1px solid var(--panel-border);text-align:center;font-weight:500;font-family:'JetBrains Mono',monospace;font-size:.88rem;}
+  tr:hover td{background:var(--panel);}
+  .info-note{font-size:.7rem;color:var(--ink-dim);margin-top:12px;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px;}
+  .warning-text{color:var(--neg);background:var(--neg-bg);padding:4px 12px;border-radius:60px;font-size:.75rem;font-weight:600;}
+  .pos-text{color:var(--pos);font-weight:800;}
+  .neg-text{color:var(--neg);font-weight:800;}
+  hr{margin:10px 0;border:0;height:1px;background:linear-gradient(to right,var(--panel-border),transparent);}
+  .ledger-row{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px;align-items:end;margin-bottom:10px;}
+  .del-btn{width:44px;height:44px;border-radius:50%;flex:none;padding:0;background:var(--neg-bg);color:var(--neg);font-size:1rem;}
+  .del-btn:hover{transform:none;background:var(--neg);color:#fff;}
+  .chart-wrap{width:100%;overflow-x:auto;}
+  .chip{display:inline-block;padding:5px 12px;border-radius:20px;background:var(--panel);border:1px solid var(--panel-border);font-size:.72rem;font-weight:700;color:var(--ink-soft);cursor:pointer;margin:3px;}
+  .chip:hover{background:var(--accent-bright);color:#fff;}
+  .scenario-list{display:flex;flex-direction:column;gap:8px;margin-top:12px;}
+  .scenario-item{display:flex;justify-content:space-between;align-items:center;background:var(--panel);border:1px solid var(--panel-border);border-radius:18px;padding:10px 16px;font-size:.85rem;}
+  .scenario-item .meta{color:var(--ink-dim);font-size:.72rem;}
+  .scenario-item .actions{display:flex;gap:8px;}
+  .scenario-item button{width:auto;padding:6px 14px;font-size:.72rem;}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--accent2);color:#fff;padding:12px 24px;border-radius:40px;font-weight:700;font-size:.85rem;box-shadow:0 10px 25px rgba(0,0,0,.2);opacity:0;transition:.25s;pointer-events:none;z-index:999;}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+  @media (max-width:750px){
+    body{padding:16px;}
+    .card{padding:1.2rem;}
+    h1{font-size:1.5rem;}
+    .ledger-row{grid-template-columns:1fr;}
+  }
+</style>
 </head>
-<body>
+<body data-theme="light">
 <div class="dashboard">
-  <h1><i class="fas fa-chart-line"></i> Branch Average Management <i class="fas fa-calendar-alt"></i></h1>
+  <div class="topbar">
+    <div></div>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="themeToggle"><i class="fas fa-moon"></i> Dark Mode</button>
+      <button class="icon-btn" id="saveScenarioBtn"><i class="fas fa-floppy-disk"></i> Save Scenario</button>
+      <button class="icon-btn" id="exportCsvBtn"><i class="fas fa-file-csv"></i> Export CSV</button>
+    </div>
+  </div>
+
+  <h1><i class="fas fa-chart-line"></i> Branch Average Command Center <i class="fas fa-calendar-alt"></i></h1>
+  <div class="subtitle">Precision average tracking · multi-transaction ledger · trajectory simulator</div>
 
   <!-- CARD 1: Current Position & Main Logic -->
   <div class="card">
@@ -296,7 +113,7 @@
       <div class="input-field"><label><i class="fas fa-calendar-week"></i> Effective Date (Avg upto)</label><input id="effectiveDate" type="date"></div>
     </div>
     <button onclick="calculateAll()" id="mainCalcBtn"><i class="fas fa-sync-alt"></i> Recalculate Metrics</button>
-    
+
     <div class="result-panel">
       <div class="stats-row">
         <div class="stat-block"><span class="stat-label"><i class="far fa-calendar-check"></i> Today</span><div class="stat-value" id="todayDate">—</div></div>
@@ -314,65 +131,47 @@
 
   <!-- CARD 2: Instant Impact (Simple) -->
   <div class="card">
-    <h2><i class="fas fa-bolt"></i> Instant Impact Simulator (Pro‑rated)</h2>
+    <h2><i class="fas fa-bolt"></i> Instant Impact Simulator (Pro-rated)</h2>
     <div class="form-grid">
       <div class="input-field"><label><i class="fas fa-coins"></i> Amount (Lakhs)</label><input id="impactAmount" type="number" placeholder="Lakhs" step="any" value="15"></div>
       <div class="input-field"><label><i class="fas fa-arrow-trend-up"></i> Type</label><select id="impactType"><option value="credit">📈 Increase (Credit)</option><option value="debit">📉 Decrease (Debit)</option></select></div>
     </div>
-    <div class="result-panel" style="background:#ffffffec;">
-      <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 24px;">
-        <div><span class="stat-label">📊 Average Impact</span><div style="font-size:1.8rem; font-weight:800; color:#166e8f;" id="avgImpact">0.00</div><span>Lakhs</span></div>
-        <div><span class="stat-label">🎯 Projected Monthly Avg</span><div style="font-size:1.9rem; font-weight:800; background:linear-gradient(125deg,#166e8f,#0f5470); background-clip:text; -webkit-background-clip:text; color:transparent;" id="projectedAvg">0.00</div><span>Lakhs</span></div>
+    <div class="result-panel" style="background:var(--card);">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;">
+        <div><span class="stat-label">📊 Average Impact</span><div style="font-size:1.7rem;font-weight:800;color:var(--ink-soft);font-family:'JetBrains Mono',monospace;" id="avgImpact">0.00</div><span>Lakhs</span></div>
+        <div><span class="stat-label">🎯 Projected Monthly Avg</span><div style="font-size:1.8rem;font-weight:800;background:linear-gradient(125deg,var(--accent2),var(--accent-bright));background-clip:text;-webkit-background-clip:text;color:transparent;font-family:'JetBrains Mono',monospace;" id="projectedAvg">0.00</div><span>Lakhs</span></div>
       </div>
       <div class="info-note"><i class="fas fa-chart-line"></i> Impact = Amount × (RemainingDays / MonthDays)</div>
     </div>
   </div>
 
-  <!-- NEW CARD: PRECISE DATE TRANSACTION SIMULATOR (any day impact on monthly average) -->
-  <div class="card" style="background: linear-gradient(115deg, #ffffff 0%, #fefef7 100%);">
-    <h2><i class="fas fa-calendar-plus"></i> 📌 Precise Date Simulator · Any Day Transaction</h2>
-    <div class="info-note" style="margin-bottom: 12px; justify-content: flex-start; text-align: left;">
-      <i class="fas fa-info-circle"></i> Simulate a single inflow/outflow on a specific day of the current month & see exact effect on final monthly average.
+  <!-- CARD 3: MULTI-TRANSACTION LEDGER + TRAJECTORY -->
+  <div class="card">
+    <h2><i class="fas fa-layer-group"></i> 📌 Transaction Ledger · Full Month Trajectory</h2>
+    <div class="info-note" style="margin-bottom:12px;justify-content:flex-start;text-align:left;">
+      <i class="fas fa-info-circle"></i> Add as many dated inflows/outflows as you like within the effective month — see the exact resulting average and a day-by-day trajectory chart.
     </div>
-    <div class="form-grid">
-      <div class="input-field">
-        <label><i class="fas fa-calendar-day"></i> Transaction Date</label>
-        <input type="date" id="txnDate" step="1">
+
+    <div id="ledgerRows"></div>
+    <button class="secondary" id="addRowBtn" type="button"><i class="fas fa-plus"></i> Add Transaction</button>
+
+    <div class="result-panel" style="margin-top:1.4rem;">
+      <div class="stats-row">
+        <div class="stat-block"><span class="stat-label">📉 Baseline Avg</span><div class="stat-value" id="ledgerBaseline">—</div></div>
+        <div class="stat-block"><span class="stat-label">➕ Net Transactions</span><div class="stat-value" id="ledgerNet">—</div></div>
+        <div class="stat-block"><span class="stat-label">✨ Final Monthly Avg</span><div class="stat-value" id="ledgerFinal" style="color:var(--accent2);">—</div></div>
       </div>
-      <div class="input-field">
-        <label><i class="fas fa-rupee-sign"></i> Amount (Lakhs)</label>
-        <input type="number" id="txnAmount" placeholder="Amount in Lakhs" step="any" value="25">
+      <div class="chart-wrap">
+        <svg id="trajectoryChart" viewBox="0 0 900 260" style="width:100%;min-width:600px;"></svg>
       </div>
-      <div class="input-field">
-        <label><i class="fas fa-exchange-alt"></i> Transaction Type</label>
-        <select id="txnType">
-          <option value="credit">➕ Increase / Credit</option>
-          <option value="debit">➖ Decrease / Debit</option>
-        </select>
-      </div>
-    </div>
-    <button id="calcDateImpactBtn"><i class="fas fa-chart-line"></i> Compute Impact on Monthly Average</button>
-    
-    <div class="result-panel" style="background:#e9f4fa; margin-top: 1.2rem;">
-      <div class="stats-row" style="margin-bottom: 8px;">
-        <div class="stat-block"><span class="stat-label">📅 Transaction Day</span><div class="stat-value" id="txnDayShow">—</div></div>
-        <div class="stat-block"><span class="stat-label">📆 Days after txn (in month)</span><div class="stat-value" id="daysAfterTxn">—</div></div>
-        <div class="stat-block"><span class="stat-label">⚖️ Weighted Impact</span><div class="stat-value" id="weightedImpact">—</div></div>
-      </div>
-      <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center;">
-        <div><span class="stat-label">📉 Original Monthly Avg (baseline)</span><div style="font-size:1.4rem; font-weight:700;" id="originalAvgPreview">—</div></div>
-        <div><i class="fas fa-arrow-right fa-lg" style="color:#2c8eb3;"></i></div>
-        <div><span class="stat-label">✨ New Monthly Avg after Transaction</span><div style="font-size:2rem; font-weight:800; color:#1b6b8a;" id="newMonthlyAvg">—</div><span>Lakhs</span></div>
-      </div>
-      <div id="dateWarningMsg" class="info-note" style="color:#bc5a3c; margin-top: 12px;"></div>
-      <div class="info-note"><i class="fas fa-microchip"></i> Formula: Final Avg = (CurrentAvg × DaysBeforeTxn + AdjustedAmount × DaysAfterTxn) / MonthDays. Days after = MonthDays - TxnDay + 1</div>
+      <div class="info-note"><i class="fas fa-microchip"></i> Each transaction shifts every day from its date to month-end by (Amount/MonthDays); the chart shows the cumulative daily average.</div>
     </div>
   </div>
 
   <!-- Two Tables: Quick Impact + Target Table -->
   <div class="twin-cards">
     <div class="card">
-      <h2><i class="fas fa-bolt"></i> Quick Impact Table (Amount → Avg Impact)</h2>
+      <h2><i class="fas fa-bolt"></i> Quick Impact Table</h2>
       <div class="table-wrapper">
         <table>
           <thead><tr><th>Amount (Lakhs)</th><th>Avg Impact (Lakhs)</th></tr></thead>
@@ -381,7 +180,7 @@
       </div>
     </div>
     <div class="card">
-      <h2><i class="fas fa-chart-line"></i> Quick Target Table (Target → Required Inc)</h2>
+      <h2><i class="fas fa-chart-line"></i> Quick Target Table</h2>
       <div class="table-wrapper">
         <table>
           <thead><tr><th>Target Avg (Lakhs)</th><th>Required Increase (Lakhs)</th></tr></thead>
@@ -390,45 +189,79 @@
       </div>
     </div>
   </div>
+
+  <!-- SAVED SCENARIOS -->
+  <div class="card">
+    <h2><i class="fas fa-bookmark"></i> Saved Scenarios</h2>
+    <div class="info-note" style="margin-bottom:6px;justify-content:flex-start;text-align:left;">
+      <i class="fas fa-cloud"></i> Saved on this device only. Use "Save Scenario" above to capture the current setup.
+    </div>
+    <div class="scenario-list" id="scenarioList"><div class="info-note">No saved scenarios yet.</div></div>
+  </div>
 </div>
 
+<div class="toast" id="toast"></div>
+
 <script>
-  // DOM elements
+  // ---------- DOM refs ----------
   const currentAvgInput = document.getElementById('currentAvg');
   const targetAvgInput = document.getElementById('targetAvg');
   const effectiveDateInput = document.getElementById('effectiveDate');
   const impactAmountInput = document.getElementById('impactAmount');
   const impactTypeSelect = document.getElementById('impactType');
-  
-  // New precise date elements
-  const txnDateInput = document.getElementById('txnDate');
-  const txnAmountInput = document.getElementById('txnAmount');
-  const txnTypeSelect = document.getElementById('txnType');
-  const calcDateBtn = document.getElementById('calcDateImpactBtn');
+  const ledgerRowsEl = document.getElementById('ledgerRows');
+  const toastEl = document.getElementById('toast');
 
-  // Helper: get month stats from effective date (or fallback to today)
-  function getMonthStatsFromDate(referenceDate = null) {
-    let dateObj;
-    if (referenceDate) {
-      dateObj = new Date(referenceDate);
-    } else {
-      const dateVal = effectiveDateInput.value;
-      if (!dateVal) dateObj = new Date();
-      else dateObj = new Date(dateVal);
-    }
+  let ledger = []; // {id, date, amount, type}
+  let rowSeq = 0;
+
+  // ---------- Toast ----------
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    setTimeout(()=>toastEl.classList.remove('show'), 2200);
+  }
+
+  // ---------- Theme ----------
+  function initTheme(){
+    const saved = localStorage_safe_get('bm_theme');
+    const theme = saved || 'light';
+    document.body.setAttribute('data-theme', theme);
+    updateThemeBtn(theme);
+  }
+  function updateThemeBtn(theme){
+    document.getElementById('themeToggle').innerHTML = theme === 'dark'
+      ? '<i class="fas fa-sun"></i> Light Mode' : '<i class="fas fa-moon"></i> Dark Mode';
+  }
+  document.getElementById('themeToggle').addEventListener('click', ()=>{
+    const cur = document.body.getAttribute('data-theme');
+    const next = cur === 'dark' ? 'light' : 'dark';
+    document.body.setAttribute('data-theme', next);
+    updateThemeBtn(next);
+    localStorage_safe_set('bm_theme', next);
+    updatePreciseChart();
+  });
+  // localStorage is fine here for a simple UI preference in a standalone file the user runs themselves;
+  // wrapped defensively in case storage is unavailable.
+  function localStorage_safe_get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function localStorage_safe_set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+
+  // ---------- Month/date helpers ----------
+  function getMonthStatsFromDate(){
+    const dateVal = effectiveDateInput.value;
+    let dateObj = dateVal ? new Date(dateVal) : new Date();
     if (isNaN(dateObj.getTime())) dateObj = new Date();
-    const y = dateObj.getFullYear();
-    const m = dateObj.getMonth();
+    const y = dateObj.getFullYear(), m = dateObj.getMonth();
     const monthDays = new Date(y, m+1, 0).getDate();
     const dayOfMonth = dateObj.getDate();
     const remaining = Math.max(0, monthDays - dayOfMonth + 1);
     const factor = (monthDays > 0 && remaining > 0) ? (remaining / monthDays) : 0;
-    return { monthDays, currentDay: dayOfMonth, remainingDays: remaining, factor, year: y, month: m, fullDate: dateObj };
+    return { monthDays, currentDay: dayOfMonth, remainingDays: remaining, factor, year: y, month: m };
   }
 
-  function updateBaseStatsUI(stats) {
+  function updateBaseStatsUI(stats){
     document.getElementById('monthDays').innerText = stats.monthDays;
-    if (stats.remainingDays === 0) {
+    if (stats.remainingDays === 0){
       document.getElementById('remainingDays').innerHTML = `<span class="warning-text">0 days left</span>`;
       document.getElementById('impactFactor').innerHTML = `<span class="warning-text">0.0000</span>`;
     } else {
@@ -437,62 +270,57 @@
     }
   }
 
-  // Core calculation for base requirement
-  function calculateRequiredIncrease(cur, tar, stats) {
+  function calculateRequiredIncrease(cur, tar, stats){
     if (!stats || stats.remainingDays === 0 || stats.monthDays === 0) return null;
     return ((tar - cur) * stats.monthDays) / stats.remainingDays;
   }
 
-  function calculateAll() {
+  function calculateAll(){
     const cur = parseFloat(currentAvgInput.value) || 0;
     const tar = parseFloat(targetAvgInput.value) || 0;
-    const stats = getMonthStatsFromDate(effectiveDateInput.value);
+    const stats = getMonthStatsFromDate();
     updateBaseStatsUI(stats);
     const req = calculateRequiredIncrease(cur, tar, stats);
     const reqSpan = document.getElementById('requiredIncrease');
-    if (req === null || !isFinite(req) || stats.remainingDays === 0) {
+    if (req === null || !isFinite(req) || stats.remainingDays === 0){
       reqSpan.innerHTML = `<span class="warning-text"><i class="fas fa-ban"></i> No remaining days / Invalid</span>`;
     } else {
       reqSpan.innerHTML = req.toFixed(2);
     }
     buildTables(cur, stats);
-    calculateImpact();  // simple impact panel
-    updatePreciseDateSimulator(); // refresh the advanced simulator
+    calculateImpact();
+    updatePreciseChart();
   }
 
-  function calculateImpact() {
+  function calculateImpact(){
     const cur = parseFloat(currentAvgInput.value) || 0;
     const amt = parseFloat(impactAmountInput.value) || 0;
     const type = impactTypeSelect.value;
-    const stats = getMonthStatsFromDate(effectiveDateInput.value);
+    const stats = getMonthStatsFromDate();
     let impact = 0, proj = cur;
-    if (stats.remainingDays > 0 && stats.factor > 0) {
+    if (stats.remainingDays > 0 && stats.factor > 0){
       impact = amt * stats.factor;
-      if (type === 'debit') {
-        proj = cur - impact;
-        impact = -impact;
-      } else {
-        proj = cur + impact;
-      }
+      if (type === 'debit'){ proj = cur - impact; impact = -impact; }
+      else { proj = cur + impact; }
     }
     document.getElementById('avgImpact').innerHTML = impact.toFixed(2);
     document.getElementById('projectedAvg').innerHTML = proj.toFixed(2);
   }
 
-  function buildTables(cur, stats) {
+  function buildTables(cur, stats){
     const amounts = [10, 25, 50, 80, 100, 200];
     const targets = [4300, 4350, 4400, 4450, 4500];
     const factor = (stats.remainingDays > 0 && stats.monthDays > 0) ? stats.factor : 0;
     let impactHtml = '';
-    if (stats.remainingDays === 0 || stats.monthDays === 0) {
+    if (stats.remainingDays === 0 || stats.monthDays === 0){
       amounts.forEach(v => { impactHtml += `<tr><td>${v}</td><td class="warning-text">N/A</td></tr>`; });
     } else {
-      amounts.forEach(v => { let imp = (v * factor).toFixed(2); impactHtml += `<tr><td><strong>${v}</strong></td><td>${imp} Lakhs</td></tr>`; });
+      amounts.forEach(v => { const imp=(v*factor).toFixed(2); impactHtml += `<tr><td><strong>${v}</strong></td><td>${imp} Lakhs</td></tr>`; });
     }
     document.getElementById('impactBody').innerHTML = impactHtml;
-    
+
     let targetHtml = '';
-    if (stats.remainingDays === 0 || stats.monthDays === 0) {
+    if (stats.remainingDays === 0 || stats.monthDays === 0){
       targets.forEach(t => { targetHtml += `<tr><td>${t}</td><td class="warning-text">— no days left —</td></tr>`; });
     } else {
       targets.forEach(t => {
@@ -504,145 +332,294 @@
     document.getElementById('targetBody').innerHTML = targetHtml;
   }
 
-  // ************ PRECISE DATE SIMULATOR LOGIC ************
-  function getMonthBoundsFromEffective() {
-    const effectiveDateVal = effectiveDateInput.value;
-    let baseDate = new Date();
-    if (effectiveDateVal) baseDate = new Date(effectiveDateVal);
-    if (isNaN(baseDate.getTime())) baseDate = new Date();
-    const year = baseDate.getFullYear();
-    const month = baseDate.getMonth();
-    const monthDays = new Date(year, month+1, 0).getDate();
-    const firstDayOfMonth = new Date(year, month, 1);
-    const lastDayOfMonth = new Date(year, month, monthDays);
-    return { year, month, monthDays, firstDay: firstDayOfMonth, lastDay: lastDayOfMonth };
+  // ---------- Ledger (multi-transaction) ----------
+  function addLedgerRow(prefill){
+    const id = 'row' + (++rowSeq);
+    const stats = getMonthStatsFromDate();
+    const defaultDate = new Date(stats.year, stats.month, Math.min(stats.currentDay + 1, stats.monthDays));
+    const dd = String(defaultDate.getDate()).padStart(2,'0');
+    const mm = String(defaultDate.getMonth()+1).padStart(2,'0');
+    const dateStr = `${stats.year}-${mm}-${dd}`;
+    const row = {
+      id,
+      date: (prefill && prefill.date) || dateStr,
+      amount: (prefill && prefill.amount != null) ? prefill.amount : 25,
+      type: (prefill && prefill.type) || 'credit'
+    };
+    ledger.push(row);
+    renderLedger();
+    updatePreciseChart();
   }
 
-  // Set default transaction date to tomorrow if within month, else last day
-  function setDefaultTxnDate() {
-    const bounds = getMonthBoundsFromEffective();
-    const today = new Date();
-    let defaultDate = new Date(today);
-    // ensure date is within same month/year as effective month
-    if (defaultDate.getFullYear() === bounds.year && defaultDate.getMonth() === bounds.month) {
-      // ok
-    } else {
-      defaultDate = new Date(bounds.year, bounds.month, Math.min(5, bounds.monthDays));
-    }
-    // make sure not before effective date? but we keep generic.
-    const yyyy = defaultDate.getFullYear();
-    const mm = String(defaultDate.getMonth() + 1).padStart(2, '0');
-    const dd = String(defaultDate.getDate()).padStart(2, '0');
-    txnDateInput.value = `${yyyy}-${mm}-${dd}`;
+  function removeLedgerRow(id){
+    ledger = ledger.filter(r => r.id !== id);
+    renderLedger();
+    updatePreciseChart();
   }
 
-  function updatePreciseDateSimulator() {
-    // get current baseline average & month stats
-    const currentAvg = parseFloat(currentAvgInput.value) || 0;
-    const stats = getMonthStatsFromDate(effectiveDateInput.value);
-    const monthDays = stats.monthDays;
-    if (monthDays === 0) {
-      document.getElementById('newMonthlyAvg').innerHTML = '<span class="warning-text">Invalid month</span>';
+  function renderLedger(){
+    ledgerRowsEl.innerHTML = '';
+    if (ledger.length === 0){
+      ledgerRowsEl.innerHTML = '<div class="info-note" style="justify-content:flex-start;text-align:left;">No transactions added yet. Click "Add Transaction" to simulate a dated inflow/outflow.</div>';
       return;
     }
-    // Get transaction date
-    let txnDateRaw = txnDateInput.value;
-    if (!txnDateRaw) {
-      setDefaultTxnDate();
-      txnDateRaw = txnDateInput.value;
-    }
-    const txnDateObj = new Date(txnDateRaw);
-    if (isNaN(txnDateObj.getTime())) {
-      document.getElementById('newMonthlyAvg').innerHTML = '<span class="warning-text">Invalid date</span>';
-      return;
-    }
-    const bounds = getMonthBoundsFromEffective();
-    // Check if txn date belongs to the same month/year as effective month (we align with effective month)
-    if (txnDateObj.getFullYear() !== bounds.year || txnDateObj.getMonth() !== bounds.month) {
-      document.getElementById('dateWarningMsg').innerHTML = '<i class="fas fa-exclamation-triangle"></i> Transaction date must be within the same month as Effective Date. Adjusting to last valid day.';
-      // auto-correct to last day of month
-      const lastDay = bounds.monthDays;
-      const correctedDate = new Date(bounds.year, bounds.month, lastDay);
-      const yyyyCorr = correctedDate.getFullYear();
-      const mmCorr = String(correctedDate.getMonth() + 1).padStart(2, '0');
-      const ddCorr = String(correctedDate.getDate()).padStart(2, '0');
-      txnDateInput.value = `${yyyyCorr}-${mmCorr}-${ddCorr}`;
-      updatePreciseDateSimulator(); // recursive recall after fix
-      return;
-    } else {
-      document.getElementById('dateWarningMsg').innerHTML = '';
-    }
-    
-    const txnDay = txnDateObj.getDate();
-    if (txnDay > monthDays) {
-      document.getElementById('dateWarningMsg').innerHTML = '⚠️ Day exceeds month days.';
-      return;
-    }
-    
-    // Days before transaction (inclusive logic: average up to day before txn uses currentAvg)
-    // Standard banking: average for month = (sum of daily balances)/monthDays.
-    // Current average given is average balance from day 1 to effective date. But we treat currentAvg as the average up to "effectiveDate".
-    // For precise date simulation: we assume that before transaction date, the average balance is "currentAvg" for days 1..(txnDay-1).
-    // However more accurate: The "currentAvg" in our app refers to average balance up to effectiveDate. 
-    // For simplicity and power: We'll compute new final monthly average after a transaction on specific day.
-    // Assumption: currentAvg = average balance from start of month until effective date. For transaction date we recalc.
-    // To make robust: If transaction date >= effective date, we can incorporate. 
-    // We'll apply weighted average formula: FinalAvg = (currentAvg × daysBeforeTxn + adjustedAmount × daysAfterTxn)/monthDays
-    // where daysBeforeTxn = txnDay -1 (days before transaction) , daysAfterTxn = monthDays - txnDay + 1 (includes transaction day)
-    // But currentAvg might be based on fewer days. To avoid complexity, we compute using original average as baseline for days before txn.
-    // For best branch experience: the impact is accurate if we assume currentAvg represents the average BEFORE any new transaction. So it's fine.
-    const daysBefore = txnDay - 1;
-    const daysAfter = monthDays - txnDay + 1;
-    let amount = parseFloat(txnAmountInput.value) || 0;
-    const txnType = txnTypeSelect.value;
-    let signedAmount = (txnType === 'credit') ? amount : -amount;
-    // Weighted contribution: signedAmount affects each day from transaction day to month end
-    const weightedImpact = (signedAmount * daysAfter) / monthDays;
-    const newMonthlyAverage = currentAvg + weightedImpact;
-    
-    document.getElementById('txnDayShow').innerText = txnDay;
-    document.getElementById('daysAfterTxn').innerText = daysAfter;
-    document.getElementById('weightedImpact').innerHTML = `<span style="font-weight:800;${weightedImpact>=0?'color:#1a7640':'color:#bc3f2e'}">${weightedImpact>=0?'+':''}${weightedImpact.toFixed(2)}</span> Lakhs`;
-    document.getElementById('originalAvgPreview').innerHTML = `${currentAvg.toFixed(2)} Lakhs`;
-    document.getElementById('newMonthlyAvg').innerHTML = newMonthlyAverage.toFixed(2);
-  }
+    ledger.forEach(row => {
+      const wrap = document.createElement('div');
+      wrap.className = 'ledger-row';
+      wrap.innerHTML = `
+        <div class="input-field"><label><i class="fas fa-calendar-day"></i> Date</label>
+          <input type="date" value="${row.date}" data-field="date" data-id="${row.id}"></div>
+        <div class="input-field"><label><i class="fas fa-rupee-sign"></i> Amount (Lakhs)</label>
+          <input type="number" step="any" value="${row.amount}" data-field="amount" data-id="${row.id}"></div>
+        <div class="input-field"><label><i class="fas fa-exchange-alt"></i> Type</label>
+          <select data-field="type" data-id="${row.id}">
+            <option value="credit" ${row.type==='credit'?'selected':''}>➕ Credit</option>
+            <option value="debit" ${row.type==='debit'?'selected':''}>➖ Debit</option>
+          </select></div>
+        <button class="del-btn" data-del="${row.id}" title="Remove"><i class="fas fa-trash"></i></button>
+      `;
+      ledgerRowsEl.appendChild(wrap);
+    });
 
-  // attach event listeners for precise simulator
-  function bindAdvancedEvents() {
-    txnDateInput.addEventListener('change', () => updatePreciseDateSimulator());
-    txnAmountInput.addEventListener('input', () => updatePreciseDateSimulator());
-    txnTypeSelect.addEventListener('change', () => updatePreciseDateSimulator());
-    calcDateBtn.addEventListener('click', () => updatePreciseDateSimulator());
-    // also when base parameters change, refresh advanced simulator
-    currentAvgInput.addEventListener('input', () => { calculateAll(); updatePreciseDateSimulator(); });
-    targetAvgInput.addEventListener('input', () => { calculateAll(); updatePreciseDateSimulator(); });
-    effectiveDateInput.addEventListener('change', () => { 
-      calculateAll(); 
-      setDefaultTxnDate(); 
-      updatePreciseDateSimulator();
+    ledgerRowsEl.querySelectorAll('input,select').forEach(el => {
+      el.addEventListener('input', onLedgerFieldChange);
+      el.addEventListener('change', onLedgerFieldChange);
+    });
+    ledgerRowsEl.querySelectorAll('[data-del]').forEach(btn => {
+      btn.addEventListener('click', () => removeLedgerRow(btn.getAttribute('data-del')));
     });
   }
 
-  // set today display and default effective date
-  function setDefaultDates() {
-    const today = new Date();
-    const yyyy = today.getFullYear();
-    const mm = String(today.getMonth() + 1).padStart(2, '0');
-    const dd = String(today.getDate()).padStart(2, '0');
-    const todayStr = `${yyyy}-${mm}-${dd}`;
-    document.getElementById("todayDate").innerText = today.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
-    if (!effectiveDateInput.value) effectiveDateInput.value = todayStr;
-    setDefaultTxnDate();
+  function onLedgerFieldChange(e){
+    const id = e.target.getAttribute('data-id');
+    const field = e.target.getAttribute('data-field');
+    const row = ledger.find(r => r.id === id);
+    if (!row) return;
+    if (field === 'amount') row.amount = parseFloat(e.target.value) || 0;
+    else row[field] = e.target.value;
+    updatePreciseChart();
   }
 
-  function init() {
-    setDefaultDates();
-    bindAdvancedEvents();
-    calculateAll();  // builds everything + tables + impact + precise simulation
+  document.getElementById('addRowBtn').addEventListener('click', () => addLedgerRow());
+
+  // ---------- Trajectory calculation (handles unlimited dated transactions) ----------
+  function computeTrajectory(){
+    const cur = parseFloat(currentAvgInput.value) || 0;
+    const stats = getMonthStatsFromDate();
+    const monthDays = stats.monthDays;
+    const dailyDeltas = new Array(monthDays + 1).fill(0); // index by day-of-month 1..monthDays
+
+    const validTxns = [];
+    ledger.forEach(row => {
+      const amt = parseFloat(row.amount) || 0;
+      if (!row.date || amt === 0) return;
+      const d = new Date(row.date);
+      if (isNaN(d.getTime()) || d.getFullYear() !== stats.year || d.getMonth() !== stats.month) return;
+      const day = d.getDate();
+      const signed = row.type === 'debit' ? -amt : amt;
+      dailyDeltas[day] += signed;
+      validTxns.push({ day, signed });
+    });
+
+    // cumulative running "balance delta" applied from each day forward
+    let running = 0;
+    const perDayAvgDelta = new Array(monthDays + 1).fill(0);
+    for (let day = 1; day <= monthDays; day++){
+      running += dailyDeltas[day];
+      perDayAvgDelta[day] = running;
+    }
+    // weighted contribution to the monthly average: sum(perDayAvgDelta[day]) / monthDays
+    let sumDelta = 0;
+    for (let day = 1; day <= monthDays; day++) sumDelta += perDayAvgDelta[day];
+    const netAvgImpact = sumDelta / monthDays;
+    const finalAvg = cur + netAvgImpact;
+
+    // trajectory series for chart: baseline avg trending, showing cumulative avg impact day by day
+    const series = [];
+    let cumImpact = 0;
+    for (let day = 1; day <= monthDays; day++){
+      cumImpact += perDayAvgDelta[day] / monthDays;
+      series.push({ day, value: cur + cumImpact });
+    }
+
+    const netTxnTotal = validTxns.reduce((s,t)=>s+t.signed, 0);
+
+    return { cur, finalAvg, netAvgImpact, netTxnTotal, series, monthDays, validCount: validTxns.length };
   }
-  
+
+  function updatePreciseChart(){
+    const t = computeTrajectory();
+    document.getElementById('ledgerBaseline').innerText = t.cur.toFixed(2);
+    const netEl = document.getElementById('ledgerNet');
+    netEl.innerHTML = `<span class="${t.netTxnTotal>=0?'pos-text':'neg-text'}">${t.netTxnTotal>=0?'+':''}${t.netTxnTotal.toFixed(2)}</span>`;
+    document.getElementById('ledgerFinal').innerHTML = t.finalAvg.toFixed(2);
+    drawChart(t.series, t.cur);
+  }
+
+  function drawChart(series, baseline){
+    const svg = document.getElementById('trajectoryChart');
+    const W = 900, H = 260, padL = 55, padR = 20, padT = 20, padB = 30;
+    if (!series.length){ svg.innerHTML = ''; return; }
+    const values = series.map(p => p.value).concat([baseline]);
+    let min = Math.min(...values), max = Math.max(...values);
+    if (min === max){ min -= 1; max += 1; }
+    const rangePad = (max - min) * 0.15 || 1;
+    min -= rangePad; max += rangePad;
+
+    const theme = document.body.getAttribute('data-theme');
+    const gridColor = theme === 'dark' ? '#1e3d4d' : '#d2e9f2';
+    const lineColor = theme === 'dark' ? '#4cc3e8' : '#17708f';
+    const fillColor = theme === 'dark' ? 'rgba(76,195,232,0.15)' : 'rgba(23,112,143,0.12)';
+    const baseColor = theme === 'dark' ? '#6f92a8' : '#a8c4d4';
+    const textColor = theme === 'dark' ? '#7fb8d4' : '#5d7f97';
+
+    const x = day => padL + ((day - 1) / Math.max(1, series.length - 1)) * (W - padL - padR);
+    const y = val => padT + (1 - (val - min) / (max - min)) * (H - padT - padB);
+
+    let path = `M ${x(series[0].day)} ${y(series[0].value)}`;
+    series.forEach(p => { path += ` L ${x(p.day)} ${y(p.value)}`; });
+    let area = path + ` L ${x(series[series.length-1].day)} ${H-padB} L ${x(series[0].day)} ${H-padB} Z`;
+
+    let gridLines = '';
+    const steps = 4;
+    for (let i=0;i<=steps;i++){
+      const val = min + (max-min)*(i/steps);
+      const yy = y(val);
+      gridLines += `<line x1="${padL}" y1="${yy}" x2="${W-padR}" y2="${yy}" stroke="${gridColor}" stroke-width="1"/>`;
+      gridLines += `<text x="${padL-8}" y="${yy+4}" text-anchor="end" font-size="11" fill="${textColor}" font-family="JetBrains Mono, monospace">${val.toFixed(0)}</text>`;
+    }
+    let xLabels = '';
+    const labelStep = Math.max(1, Math.round(series.length/8));
+    series.forEach(p => {
+      if ((p.day-1) % labelStep === 0 || p.day === series.length){
+        xLabels += `<text x="${x(p.day)}" y="${H-8}" text-anchor="middle" font-size="10" fill="${textColor}" font-family="JetBrains Mono, monospace">${p.day}</text>`;
+      }
+    });
+
+    const baseY = y(baseline);
+    const dots = series.filter((p,i)=> i===series.length-1).map(p=>
+      `<circle cx="${x(p.day)}" cy="${y(p.value)}" r="4.5" fill="${lineColor}"/>`
+    ).join('');
+
+    svg.innerHTML = `
+      ${gridLines}
+      <line x1="${padL}" y1="${baseY}" x2="${W-padR}" y2="${baseY}" stroke="${baseColor}" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <path d="${area}" fill="${fillColor}" stroke="none"/>
+      <path d="${path}" fill="none" stroke="${lineColor}" stroke-width="2.5"/>
+      ${dots}
+      ${xLabels}
+      <text x="${padL}" y="14" font-size="10" fill="${textColor}" font-family="Inter, sans-serif">Baseline: ${baseline.toFixed(2)} Lakhs (dashed)</text>
+    `;
+  }
+
+  // ---------- CSV Export ----------
+  document.getElementById('exportCsvBtn').addEventListener('click', () => {
+    const t = computeTrajectory();
+    let csv = 'Branch Master Export\n';
+    csv += `Current Avg,${currentAvgInput.value}\n`;
+    csv += `Target Avg,${targetAvgInput.value}\n`;
+    csv += `Effective Date,${effectiveDateInput.value}\n`;
+    csv += `Final Avg (after ledger),${t.finalAvg.toFixed(2)}\n\n`;
+    csv += 'Date,Amount (Lakhs),Type\n';
+    ledger.forEach(r => { csv += `${r.date},${r.amount},${r.type}\n`; });
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = `branch-master-${effectiveDateInput.value || 'export'}.csv`;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast('CSV exported');
+  });
+
+  // ---------- Scenario save/load (localStorage, this device only) ----------
+  function getScenarios(){
+    try { return JSON.parse(localStorage_safe_get('bm_scenarios') || '[]'); } catch(e){ return []; }
+  }
+  function setScenarios(list){ localStorage_safe_set('bm_scenarios', JSON.stringify(list)); }
+
+  function renderScenarios(){
+    const list = getScenarios();
+    const el = document.getElementById('scenarioList');
+    if (!list.length){ el.innerHTML = '<div class="info-note">No saved scenarios yet.</div>'; return; }
+    el.innerHTML = '';
+    list.forEach((s, idx) => {
+      const div = document.createElement('div');
+      div.className = 'scenario-item';
+      div.innerHTML = `
+        <div><strong>${s.name}</strong><div class="meta">Avg ${s.currentAvg} → Target ${s.targetAvg} · ${s.effectiveDate || '—'} · ${s.ledger.length} txns</div></div>
+        <div class="actions">
+          <button class="secondary small" data-load="${idx}"><i class="fas fa-upload"></i> Load</button>
+          <button class="del-btn" style="width:36px;height:36px;" data-remove="${idx}"><i class="fas fa-trash"></i></button>
+        </div>`;
+      el.appendChild(div);
+    });
+    el.querySelectorAll('[data-load]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const s = getScenarios()[parseInt(btn.getAttribute('data-load'))];
+        if (!s) return;
+        currentAvgInput.value = s.currentAvg;
+        targetAvgInput.value = s.targetAvg;
+        effectiveDateInput.value = s.effectiveDate;
+        ledger = s.ledger.map(r => ({...r, id: 'row'+(++rowSeq)}));
+        renderLedger();
+        calculateAll();
+        showToast(`Loaded "${s.name}"`);
+      });
+    });
+    el.querySelectorAll('[data-remove]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const list = getScenarios();
+        list.splice(parseInt(btn.getAttribute('data-remove')), 1);
+        setScenarios(list);
+        renderScenarios();
+      });
+    });
+  }
+
+  document.getElementById('saveScenarioBtn').addEventListener('click', () => {
+    const name = prompt('Name this scenario:', `Scenario ${getScenarios().length + 1}`);
+    if (!name) return;
+    const list = getScenarios();
+    list.push({
+      name,
+      currentAvg: currentAvgInput.value,
+      targetAvg: targetAvgInput.value,
+      effectiveDate: effectiveDateInput.value,
+      ledger: ledger.map(({date,amount,type}) => ({date,amount,type}))
+    });
+    setScenarios(list);
+    renderScenarios();
+    showToast('Scenario saved');
+  });
+
+  // ---------- Init ----------
+  function setDefaultDates(){
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth()+1).padStart(2,'0');
+    const dd = String(today.getDate()).padStart(2,'0');
+    document.getElementById('todayDate').innerText = today.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'});
+    if (!effectiveDateInput.value) effectiveDateInput.value = `${yyyy}-${mm}-${dd}`;
+  }
+
+  function bindEvents(){
+    currentAvgInput.addEventListener('input', calculateAll);
+    targetAvgInput.addEventListener('input', calculateAll);
+    effectiveDateInput.addEventListener('change', calculateAll);
+    impactAmountInput.addEventListener('input', calculateImpact);
+    impactTypeSelect.addEventListener('change', calculateImpact);
+  }
+
+  function init(){
+    initTheme();
+    setDefaultDates();
+    bindEvents();
+    addLedgerRow({ date: null, amount: 25, type: 'credit' });
+    renderScenarios();
+    calculateAll();
+  }
+
   window.calculateAll = calculateAll;
-  window.calculateImpact = calculateImpact;
   init();
 </script>
 </body>
